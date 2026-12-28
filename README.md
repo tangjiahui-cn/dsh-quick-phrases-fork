@@ -1,134 +1,128 @@
-# dsh-quick-phrases-fork
+<p align="center">
+  <img src="icon.svg" alt="dsh-quick-phrases-fork 图标" width="96" height="96">
+</p>
+
+<h1 align="center">dsh-quick-phrases-fork</h1>
+
+<p align="center">给 DeepSeek Harness 的输入框加一排可自定义的快捷短语按钮。</p>
 
 [![CI](https://github.com/tangjiahui-cn/dsh-quick-phrases-fork/actions/workflows/ci.yml/badge.svg)](https://github.com/tangjiahui-cn/dsh-quick-phrases-fork/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/tangjiahui-cn/dsh-quick-phrases-fork)](https://github.com/tangjiahui-cn/dsh-quick-phrases-fork/releases)
 [![npm](https://img.shields.io/npm/v/dsh-quick-phrases-fork?logo=npm)](https://www.npmjs.com/package/dsh-quick-phrases-fork)
 [![License: MIT](https://img.shields.io/github/license/tangjiahui-cn/dsh-quick-phrases-fork)](LICENSE)
 
-> Composer decoration for DeepSeek Harness — a row of one-click phrase chips whose captions and sent text are edited separately.
+把「继续」「提交」「推送」「发版」这类常用文本放在输入框旁，点一下就能直接发送或填入。按钮显示名称与真正发送的内容分开编辑：按钮可以很短，发送内容可以很长。
 
-给 [DeepSeek Harness](https://github.com/deepseek-ai/DeepSeek-Harness)（DSH）的输入框加一排快捷短语按钮：`继续`、`提交`、`推送`、`发版` 这类天天要打的字，点一下就送进输入框或直接发出。按钮上显示的**名称**和真正发出的**内容**分开编辑，所以按钮可以很短，话可以很长。
+![快捷短语行](docs/images/row-dark.png)
 
-![短语行](docs/images/row-dark.png)
+> [!NOTE]
+> 文档截图是 `test/preview.mjs` 使用真实组件和宿主主题 token 渲染出的界面示意图，不是真机截屏；实际界面以运行中的 DSH 为准。
 
-> 文档里的截图都是**界面示意图**：由 `test/preview.mjs` 把真实组件套上宿主主题 token 渲染出来，可能未包含最新设置项，不是真机截屏；实际界面以运行中的为准。
+## 功能
 
-语言：[简体中文](docs/DETAIL.md) · [English](docs/DETAIL.en.md) · [Español](docs/DETAIL.es.md) · [Français](docs/DETAIL.fr.md) · [Deutsch](docs/DETAIL.de.md) · [Русский](docs/DETAIL.ru.md) · [Português](docs/DETAIL.pt.md)
-
-**目录**
-
-- [特性速览](#特性速览)
-- [安装](#安装)
-- [快速上手](#快速上手)
-- [文档导航](#文档导航)
-- [数据与隐私](#数据与隐私)
-- [开发](#开发)
-- [许可证](#许可证)
-
-## 特性速览
-
-- **一排短语按钮**：显示名称与发送内容分离，默认两条：继续 / 发版。可增删改、拖动手柄排序、单条隐藏（眼睛开关）。
-- **全局 / 项目两级**：短语分「全局」与「当前项目」两档，项目档旁显示当前项目名；短语行默认按「项目在前、全局在后」合并显示，全局与项目都有的完全相同短语只显示一次（保留项目条目），未识别到项目时只显示全局。每个项目可单独选「合并」（默认）或「项目优先」（只用项目短语，项目为空时回退全局）。
-- **逐条复制 / 转移**：每条短语卡片可一键复制或转移到另一级（全局 ↔ 当前项目）；复制保留源短语并追加新副本，转移从当前级移除并追加到另一级，目标级已有相同 id 时自动换新 id。
-- **逐条常显**：每条短语可设为常显（图钉）；常显短语不会被「最多显示」或窄屏舍弃隐藏，与「隐藏」互斥。
-- **点按行为可选**：默认「直接发送」——输入框为空时一次点按就发出；或「填入输入框」只写草稿。两种模式在已有文字或附件时都改为插到光标处，不覆盖正在写的内容。
-- **显示位置可选**：输入框下方（默认，随宿主 dock 排布）、输入框上方、工具行右侧，切换即时生效。
-- **四种形态**：显示整排 / 按钮组 / 收成胶囊 / 彻底隐藏；可手动收起、有草稿时自动收起。
-- **自适应窄屏**：按真实可用宽度依次舍弃「收起 → 管理 → 末尾短语」，极窄只保留第一条；也可改为换行或横向滚动（按钮组形态下「换行」按横向滚动处理）。
-- **按钮可定制**：每条短语可配 30 个按开发流程分组的精选内置图标（继续 / 结束 / 交接 / 发版 / 部署 / 发布 / 分支 / 合并等，每图标带本地化名称）或 emoji；按钮密度、仅文字 / 图标优先 / 图标+文字、最多显示条数均可调。
-- **两标签设置页 · 紧凑设置**：管理页顶部是吸顶的「短语 / 显示与交互」两个标签（默认「短语」）；「显示与交互」标签的吸顶区带实时**行预览**（示意输入框 + **模拟输入中** 开关，自动收起开启时预览行会折成胶囊），下面十一项设置排成紧凑单行：显示与形态 5 项、交互与行为 2 项、默认收起且标题始终显示当前值摘要的「更多设置」4 项。每项说明点 ⓘ 按需展开；多状态项用分段按钮，显示边框 / 有内容时自动收起 / 显示管理入口 / 显示收起按钮用开关。偏离生效默认值的项显示圆点与单独「重置」，有改动时顶部才出现「已改 N 项」与两步确认的「恢复全部设置」。选中即生效，无需重启，支持 Host Config 作为初始值；十一项设置、取值、默认值与存储键不变。
-- **客户端零依赖**：纯前端一个 `client.js`，不访问外部网络、不读写文件、不引入 npm 包，数据只存在本机 `localStorage`（Host 侧只用 DSH 自带的 schemastery 校验配置）。
-
-细节见 [显示参考](docs/DISPLAY.md) 与 [配置参考](docs/CONFIGURATION.md)。
+- **一键发送或填入**：默认直接发送；也可改为只把短语填入输入框。输入框已有文字或附件时，改为在光标处插入，不覆盖正在写的内容。
+- **全局 / 项目两级**：全局短语所有会话可见，项目短语只在当前项目出现。短语行默认项目在前、全局在后；每个项目可选择合并或项目优先。相同的全局与项目短语会合并显示，并支持逐条复制或转移到另一级。
+- **三个显示位置**：输入框下方（默认）、输入框上方、工具行右侧。
+- **四种短语行形态**：整排、按钮组、收成胶囊、彻底隐藏；可手动收起，也可在输入时自动收起。
+- **窄屏自适应**：按真实可用宽度依次舍弃尾部内容；也可改为换行或横向滚动。常显短语不会被数量上限或窄屏舍弃。
+- **每条短语可调**：支持 30 个内置图标或任意 emoji；按钮密度、内容、边框、最多显示条数、超出方式、管理入口和收起按钮均可配置。
+- **两标签设置页**：「短语」标签负责全局 / 项目管理；「显示与交互」标签提供实时行预览、十一项设置、按需说明、单项重置和两步确认的全部重置。修改即时生效，Host Config 可作为初始值。
+- **本地优先、零构建**：客户端是一个纯 `client.js`，没有构建步骤，也没有第三方客户端依赖；短语和设置保存在本机 `localStorage`。
 
 ## 安装
 
-前置：DSH 桌面端或 Web 端，支持版本 `^0.2.2-rc.3 || ^0.3.0-rc.1 || ^0.4.0-rc.1`（0.2.2-rc.3–0.2.x、0.3.0-rc.1–0.3.x 及 0.4.0-rc.1–0.4.x）——与包内 `engines.dsh` 及市场索引 `versions[].engines.dsh` 一致。分类为**界面增强（UI Enhancements）**。客户端没有构建步骤；Host 侧只依赖 DSH 自带的 `@deepseek-ai/schemastery`（已在 `dependencies` 声明）。
+支持 DSH 桌面端或 Web 端，兼容版本为 `^0.2.2-rc.3 || ^0.3.0-rc.1 || ^0.4.0-rc.1`，即 0.2.2-rc.3–0.2.x、0.3.0-rc.1–0.3.x 及 0.4.0-rc.1–0.4.x。客户端没有构建步骤；Host 侧只依赖 DSH 自带的 `@deepseek-ai/schemastery` 校验配置。
 
-**方式 A（npm，推荐）**
+### 从 npm 安装
 
 ```bash
 dsh plugin --profile <你的 profile> add dsh-quick-phrases-fork
 ```
 
-装完重启 DSH（或在会话页按 `Ctrl+R`）。升级时把 `add` 换成 `update dsh-quick-phrases-fork`。包已发布到 [npm](https://www.npmjs.com/package/dsh-quick-phrases-fork)。
+安装后重启 DSH，或在会话页按 `Ctrl+R`。升级时把 `add` 换成 `update dsh-quick-phrases-fork`。
 
-**方式 B（插件市场）**
+### 从插件市场安装
 
-在 DSH 里打开 **Plugins → Discover → Index sources**，添加索引地址：
+在 DSH 中打开 **Plugins → Discover → Index sources**，添加：
 
 ```text
 https://raw.githubusercontent.com/tangjiahui-cn/dsh-quick-phrases-fork/main/index.json
 ```
 
-之后在 Discover 里搜索「快捷短语」即可看到本插件与版本，点安装走的就是 `plugin_manager`。
+然后在 Discover 中搜索「快捷短语」并安装。
 
-**方式 C（本地目录）**
+### 从本地目录安装
 
-Plugins → Add plugin → 选择本仓库目录；或让 DSH 里的 agent 执行 `plugin_manager install_bundle target=/path/to/dsh-quick-phrases-fork`。本地目录安装是 `link:` 方式，改完 `client.js` 只需重载页面、不必重装。
+在 DSH 中打开 **Plugins → Add plugin**，选择本仓库目录；或让 DSH 中的 Agent 执行：
 
-> 三种方式装的是同一个 bundle，不要同时装两份：用 npm 或市场装过之后，先把本地 `link:` 那份卸掉再换。
+```text
+plugin_manager install_bundle target=/path/to/dsh-quick-phrases-fork
+```
+
+本地目录以 `link:` 方式安装，修改 `client.js` 后通常只需重载页面，不必重装。
+
+> [!IMPORTANT]
+> 三种方式安装的是同一个 bundle，不要同时安装多份；从一种方式切换到另一种之前，先卸载旧的那份。
 
 ## 快速上手
 
-打开 **设置 → 快捷短语**：页面顶部是吸顶的「**短语** / **显示与交互**」两个标签。**短语**（默认）里是**短语面板**（「全局 / 项目」分段标签、当前项目生效方式、短语列表与维护条）；**显示与交互**标签的吸顶区是示意输入框上的实时**行预览**（带「模拟输入中」开关），下面是紧凑的十一项设置——「显示与形态」5 项、「交互与行为」2 项、默认收起且标题行始终显示入口 / 收起 / 最多 / 超出摘要的「更多设置」4 项。每项说明点 ⓘ 展开，偏离默认值的项带圆点与单独「重置」，有改动时顶部出现「已改 N 项」与两步确认的「恢复全部设置」（只重置设置、不动短语）；选中即生效，无需重启。短语面板里拖动排序、卡片上改名改内容、挑图标、眼睛切换显隐、图钉切换常显、复制 / 转移都只作用于当前选中档，底部的维护条放「恢复默认短语 / 清空短语」。
+1. 打开 **设置 → 快捷短语**。
+2. 在「短语」标签选择「全局」或「项目」，新增、编辑、拖动排序、选择图标，或切换单条短语的显隐、常显、复制 / 转移。
+3. 在「显示与交互」标签调整显示位置、行形态、点按行为、密度、最多显示等设置，顶部预览会立即反映效果。
+4. 短语行右侧的齿轮可以打开同一页；也可以在设置中把管理入口隐藏。
 
-短语行最右侧的齿轮（无障碍名称「管理」，设置里是「显示管理入口」开关：开为齿轮图标、关为隐藏入口；历史存储值 `text` 与 `icon` 都显示齿轮图标）会跳到同一页；关掉后仍从 **设置 → 快捷短语** 进入。文本跟随 DSH 界面语言（中文 / English），英文界面同样可用。
+界面文案跟随 DSH 的语言设置，目前提供简体中文、English、Español、Français、Deutsch、Русский、Português 七种语言。
 
 ![管理页（示意图 · 深色）](docs/images/manager-dark.png)
 
 ![输入框有草稿时自动收起（示意图）](docs/images/folded-dark.png)
 
-## 文档导航
+## 文档
 
-文档按「门面 → 使用 → 专题 → 实现」分层，按需取用：
+| 文档 | 内容 |
+| --- | --- |
+| [使用说明](docs/DETAIL.md) | 完整功能与操作说明 |
+| [显示参考](docs/DISPLAY.md) | 显示位置、四种形态、自动收起与窄屏降级 |
+| [配置参考](docs/CONFIGURATION.md) | 十一项设置的取值、默认值、存储键与 Host Config |
+| [实现说明](docs/ARCHITECTURE.md) | 插槽、数据层、样式、测试与兼容性说明 |
 
-| 文档 | 讲什么 | 适合谁 |
-| --- | --- | --- |
-| [使用说明](docs/DETAIL.md) · [English](docs/DETAIL.en.md)（及 [德](docs/DETAIL.de.md) / [西](docs/DETAIL.es.md) / [法](docs/DETAIL.fr.md) / [俄](docs/DETAIL.ru.md) / [葡](docs/DETAIL.pt.md)） | 完整使用说明，插件详情页展示，七语言自包含 | 所有用户 |
-| [显示参考](docs/DISPLAY.md) | 显示位置、四种形态、收起与窄屏自动舍弃 | 想调整界面观感 |
-| [配置参考](docs/CONFIGURATION.md) | 两标签设置页、十一项设置的取值 / 默认值 / 作用、16 个存储键、Host Config | 想逐项调设置 |
-| [实现说明](docs/ARCHITECTURE.md) | 插槽、数据层、样式、测试与兼容性注意 | 要继续改 `client.js` |
-| [变更记录](CHANGELOG.md) | 版本演进 | 升级前速览 |
-| [贡献指南](CONTRIBUTING.md) · [安全策略](SECURITY.md) · [行为准则](CODE_OF_CONDUCT.md) | 开发、安全与社区规范 | 贡献者 |
+使用说明还提供 [English](docs/DETAIL.en.md)、[Deutsch](docs/DETAIL.de.md)、[Español](docs/DETAIL.es.md)、[Français](docs/DETAIL.fr.md)、[Português](docs/DETAIL.pt.md)、[Русский](docs/DETAIL.ru.md) 版本。
 
 ## 数据与隐私
 
-短语与设置全部存在本机浏览器 `localStorage`（按 DSH Web 端站点隔离），换机器或清空站点数据会丢失。16 个存储键及其取值见 [配置参考 · 存储键](docs/CONFIGURATION.md#存储键)：全局短语沿用 `dsh.quick-phrases.v1`，项目短语按当前项目路径另存 `dsh.quick-phrases.projects.v1`（只保留非空项目数组），项目生效方式另存 `dsh.quick-phrases.project-modes.v1`（只保存非默认的「项目优先」）。
+短语和设置按 DSH 站点保存在浏览器 `localStorage` 中，换机器或清空站点数据后会丢失。全部 16 个存储键及默认值见 [配置参考 · 存储键](docs/CONFIGURATION.md#存储键)。
 
-客户端没有网络请求、没有 `eval`、不读写文件；Host 侧只注册一个只读配置路由（`/plugins/dsh-quick-phrases-fork/config`），客户端启动时读一次作为初始值。短语是纯文本，不解析变量、不执行命令。
+客户端不访问外部网络、不读写文件、不执行 `eval` 或外部命令。唯一的同源请求是读取 Host 配置路由 `/plugins/dsh-quick-phrases-fork/config`，作为从未修改过的设置的初始值；读取失败时静默回退到内置默认值。短语是纯文本，不解析变量，也不执行命令。
 
 ## 开发
 
+无需构建，直接运行测试：
+
 ```bash
-node --check client.js            # 语法
-node test/smoke.mjs               # 行为测试：假 React + 真 client.js，无依赖
-node test/preview.mjs             # 把真实组件渲染成 /tmp/*.html（深色/浅色）
-node test/preview.mjs --shot      # 再用无头 Chromium 截图
+node --check client.js
+node --check index.js
+node test/smoke.mjs
+node test/preview.mjs
+node test/preview.mjs --shot
 ```
 
-`preview.mjs` 默认从 Playwright 缓存里找 Chromium，可用 `DQP_CHROME=/path/to/chrome` 覆盖；主题 token 从宿主 `app.asar` 读取，可用 `DQP_ASAR` 覆盖（找不到时仍会输出未着色 HTML）。
+`smoke.mjs` 用最小 React 和模块加载器替身运行真实 `client.js`。`preview.mjs` 把真实组件渲染成 HTML；加 `--shot` 时会尝试用 Playwright 缓存中的无头 Chromium 截图，可用 `DQP_CHROME=/path/to/chrome` 覆盖浏览器路径，用 `DQP_ASAR` 覆盖 DSH 安装路径。
 
-目录结构：
+主要文件：
 
 ```text
-client.js             客户端插件全部逻辑（ModuleLoader 工厂 + 三个插槽组件）
-index.js              Host 侧：Config schema + 只读配置路由（apply）
-cordis.patch.yml      bundle 插入行
-locale/*.json         插件管理器里的标题/描述/详情（七种语言）
-docs/DETAIL*.md       使用说明（插件详情页展示，七语言）
-docs/DISPLAY.md       显示参考：位置、形态、窄屏降级
-docs/CONFIGURATION.md 配置参考：十一项设置与存储键
-docs/ARCHITECTURE.md  实现说明：插槽、数据层、样式与测试
-docs/images/          界面示意图（由 preview.mjs 生成）
+client.js             客户端插件逻辑与全部界面
+index.js              Host 侧 Config schema 和只读配置路由
+cordis.patch.yml      bundle 插件行
+locale/*.json         插件管理器的标题、描述与详情（七种语言）
+docs/                 使用、显示、配置与实现文档
+docs/images/          由 preview.mjs 生成的界面示意图
 test/smoke.mjs        行为测试
 test/preview.mjs      预览与截图
 ```
 
-截图与隐私的审图规范见 [docs/images/README.md](docs/images/README.md)。
+截图与隐私审图规范见 [docs/images/README.md](docs/images/README.md)。
 
-## 许可证
+---
 
-[MIT](LICENSE) © 2026 tangjiahui-cn
-
-如果这个插件帮你省下了敲字的功夫，欢迎去 [GitHub 仓库](https://github.com/tangjiahui-cn/dsh-quick-phrases-fork) 点个 star ⭐——你的支持就是我继续更新的动力。
+[MIT](LICENSE) © 2026 tangjiahui-cn · 欢迎到 [GitHub 仓库](https://github.com/tangjiahui-cn/dsh-quick-phrases-fork) 点个 Star。
