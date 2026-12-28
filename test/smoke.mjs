@@ -423,6 +423,7 @@ assert.deepEqual(injectedKeys, [
   'conversation.input.right',
   'settings.section',
   'settings.section.icon',
+  'plugins.bundle.config',
 ])
 
 const dockReg = registrations.find((r) => r.options.name === 'conversation.composer.dock')
@@ -430,12 +431,16 @@ const topReg = registrations.find((r) => r.options.name === 'conversation.input.
 const toolReg = registrations.find((r) => r.options.name === 'conversation.input.right')
 const sectionReg = registrations.find((r) => r.options.name === 'settings.section')
 const iconReg = registrations.find((r) => r.options.name === 'settings.section.icon')
-assert.ok(dockReg && topReg && toolReg && sectionReg && iconReg, 'all five slots registered')
+const bundleReg = registrations.find((r) => r.options.name === 'plugins.bundle.config')
+assert.ok(dockReg && topReg && toolReg && sectionReg && iconReg && bundleReg, 'all slots registered')
 assert.equal(dockReg.options.id, 'quick-phrases-dock')
 assert.equal(dockReg.options.order, 5)
 assert.equal(dockReg.options.locale, 'dsh-quick-phrases-fork')
 assert.equal(toolReg.options.order, -5, 'the tool-row row sits before the submit action')
 assert.equal(sectionReg.options.order, 26)
+assert.equal(bundleReg.options.key, 'dsh-quick-phrases-fork')
+assert.equal(bundleReg.options.locale, 'dsh-quick-phrases-fork')
+assert.equal(bundleReg.component, sectionReg.component, 'the plugin detail settings tab reuses the manager page')
 assert.equal(sectionReg.options.label(), '快捷短语')
 
 /* ---------------- helpers ---------------- */

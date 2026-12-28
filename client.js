@@ -6049,6 +6049,14 @@ window.__ModuleLoader__.load({
             id: SECTION_ID,
           }, SectionIcon)
         })
+
+        ctx.slots.inject('plugins.bundle.config', function () {
+          return ctx.slots.register({
+            name: 'plugins.bundle.config',
+            key: 'dsh-quick-phrases-fork',
+            locale: NS,
+          }, ManagerPage)
+        })
       },
     }
   },
