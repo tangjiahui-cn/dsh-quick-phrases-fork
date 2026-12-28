@@ -1,9 +1,9 @@
 name: release
 
 on:
-  release:
-    types: [published]
-  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
 
 permissions:
   contents: read
@@ -28,6 +28,14 @@ jobs:
           npm install --global npm@latest
           npm --version
           npm config get registry
+
+      - name: Verify tag matches package version
+        run: |
+          VERSION="$(node -p "require('./package.json').version")"
+          if [ "${GITHUB_REF_NAME}" != "v${VERSION}" ]; then
+            echo "Tag ${GITHUB_REF_NAME} does not match package.json version v${VERSION}" >&2
+            exit 1
+          fi
 
       # This project has no npm test script: smoke.mjs is run directly with node.
       - name: Syntax check client.js

@@ -1,6 +1,6 @@
 # NPM 发布
 
-发布默认通过 GitHub Actions 自动完成：本机修改版本号并推送 `main`，创建 GitHub Release `vX.Y.Z`，远程 `release` 工作流检查、测试并通过 Trusted Publishing 发布，本机再从 npm registry 验证结果，最后回写市场索引。
+发布默认通过 GitHub Actions 自动完成：本机修改版本号并推送 `main`，再推送 SSH 签名 tag `vX.Y.Z`，远程 `release` 工作流检查、测试并通过 Trusted Publishing 发布，本机再从 npm registry 验证结果，最后回写市场索引。GitHub Release 只用于发布说明，不是发布触发器。
 
 ## 发布步骤
 
@@ -21,12 +21,12 @@
    git commit -m "chore(release): <version>"
    git push origin main
    ```
-4. 打 SSH 签名 tag 并推送，然后创建正式 GitHub Release（tag/标题为 `v<version>`，正文取 CHANGELOG 对应版本）：
+4. 打 SSH 签名 tag 并推送；推送 tag 即触发发布：
    ```sh
    git tag -s v<version> -m "v<version>"
    git push origin v<version>
    ```
-   仅推送 tag 不会发布 npm，必须创建 Release 触发 `.github/workflows/release.yml`。
+   tag 必须等于 `v<version>` 并与 `package.json` 的 `version` 一致，工作流会校验。
 5. 等待 GitHub Actions 的 `release` 工作流完成。**推送成功不等于发布成功**；必须确认 `Publish` 步骤实际执行成功。工作流失败或 `Publish` 被跳过时报告失败步骤，不要擅自改为本地 `npm publish`。
 6. 本机验证发布结果（npm 暂时查不到时稍后重试）：
    ```sh
