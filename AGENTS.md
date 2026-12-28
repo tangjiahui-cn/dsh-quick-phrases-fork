@@ -27,13 +27,15 @@
    git push origin v<version>
    ```
    tag 必须等于 `v<version>` 并与 `package.json` 的 `version` 一致，工作流会校验。
-5. 等待 GitHub Actions 的 `release` 工作流完成。**推送成功不等于发布成功**；必须确认 `Publish` 步骤实际执行成功。工作流失败或 `Publish` 被跳过时报告失败步骤，不要擅自改为本地 `npm publish`。
-6. 本机验证发布结果（npm 暂时查不到时稍后重试）：
+5. 等待 GitHub Actions 的 `release` 工作流完成。**发布成功标准**：工作流成功，且 `Publish` 步骤成功（npm 输出 `+ dsh-quick-phrases-fork@<version>`，或提示 `Your package is being processed` / 已进入 processing）。达到该标准即可回复发布成功，无需等待 npm registry 可查，也无需等待 stage 或人工审批。工作流失败时报告失败步骤，不要擅自改为本地 `npm publish`。
+6. 可选核验（不阻塞发布成功判定）：
    ```sh
+   git rev-parse HEAD
+   git rev-parse "v<version>^{commit}"
    npm view "dsh-quick-phrases-fork@<version>" version gitHead dist.attestations --json
    ```
-   确认版本存在、`gitHead` 等于本次 tag 的 commit、且存在 provenance attestation 后，才能回复发布成功；否则回复“已触发发布，结果待确认”。
-7. 发布成功后更新市场索引：用 npm 真实发布时间在 `index.json` 的 `plugins[0].versions` 首位新增条目，用当前 DSH 自带市场索引校验器验证通过后提交：
+   `npm view` 暂时 404 不应判定为发布失败。registry 可查后再检查版本、提交和 provenance。
+7. 待 npm registry 可查后更新市场索引：用 npm 真实发布时间在 `index.json` 的 `plugins[0].versions` 首位新增条目，用当前 DSH 自带市场索引校验器验证通过后提交：
    ```sh
    git add index.json
    git commit -m "chore(market): 更新 <version> 索引"
@@ -42,6 +44,8 @@
 
 ## 发布约束
 
+- 只有推送 `v*` tag 才会触发发布；普通 `main` 推送不发布。
+- npm 受理发布并进入 `processing` 即视为发布成功；不要等待 registry 可查，也不要等待 staged publishing 的人工审批。
 - 默认不要执行本地 `npm publish`，不需要 npm 登录、OTP 或 `NPM_TOKEN`；本地应急发布仅在用户明确要求时使用。
 - 发布工作流为 `.github/workflows/release.yml`；Trusted Publisher 绑定仓库 `tangjiahui-cn/dsh-quick-phrases-fork` 和该文件名，不要随意改名。
 - 工作流必须包含 `permissions: id-token: write`，并使用 `npm publish --provenance`；不要配置 `registry-url`、`NODE_AUTH_TOKEN` 或 npm token secret。
