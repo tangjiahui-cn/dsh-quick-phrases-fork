@@ -3383,6 +3383,7 @@ window.__ModuleLoader__.load({
          their feedback; the block paints the host's own panel colour. */
       '.dqp-sticky{position:sticky;top:0;z-index:4;display:flex;flex-direction:column;gap:8px;padding:0 0 8px;' +
       'background:var(--dsw-alias-bg-layer-2,#1b1b1b)}' +
+      '.dqp-sticky[data-tab="phrases"]{padding-bottom:0}' +
       '.dqp-tabs{position:relative;box-sizing:border-box;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;' +
       'padding:3px;border-radius:10px;background:var(--dsw-alias-bg-module-platform,rgba(255,255,255,.04))}' +
       '.dqp-tab-thumb{position:absolute;top:3px;left:3px;bottom:3px;width:calc((100% - 8px)/2);' +
@@ -5941,7 +5942,7 @@ window.__ModuleLoader__.load({
           ),
           // Tabs and the live preview travel together at the top of the
           // scroll area; the preview is only there while inspecting settings.
-          h('div', { className: 'dqp-sticky' }, tabNode, tab === 'settings' ? previewCard : null),
+          h('div', { className: 'dqp-sticky', 'data-tab': tab }, tabNode, tab === 'settings' ? previewCard : null),
           phrasePanel,
           settingsPanel,
           h('p', { className: 'dqp-foot' }, t('manager.savedHint')),

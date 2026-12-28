@@ -2347,6 +2347,7 @@ for (const selector of [
 ]) {
   assert.ok(managerCss.includes(selector), 'the manager CSS defines ' + selector)
 }
+assert.ok(managerCss.includes('.dqp-sticky[data-tab="phrases"]{padding-bottom:0}'), 'phrases tab removes the sticky head bottom padding')
 for (const obsolete of [
   '.dqp-card{', '.dqp-card-', '.dqp-groups{', '.dqp-group-', '.dqp-advanced-',
   '.dqp-field-hint', '.dqp-field-group', '.dqp-settings ',
@@ -2579,10 +2580,12 @@ assert.ok(hasClass(moreBodyInTree, 'dqp-more-body'), 'the more body keeps its cl
 // the preview only mounts while settings is the active tab.
 const tabsIndex = nodes.findIndex((n) => hasClass(n, 'dqp-tabs'))
 const previewIndex = nodes.findIndex((n) => hasClass(n, 'dqp-preview-card'))
+const stickyNode = nodes.find((n) => hasClass(n, 'dqp-sticky'))
 const phrasesIndex = nodes.findIndex((n) => n.type === 'h3' && textOf(n) === t('manager.phrases'))
 const addIndex = nodes.findIndex((n) => n.type === 'button' && textOf(n).trim() === '+ ' + t('manager.add'))
 const settingsIndex = nodes.findIndex((n) => hasClass(n, 'dqp-settings-card'))
 assert.ok(tabsIndex >= 0 && tabsIndex < previewIndex, 'the tabs sit above the live preview')
+assert.equal(stickyNode?.props?.['data-tab'], 'settings', 'the sticky head exposes its active tab')
 assert.ok(previewIndex >= 0 && previewIndex < phrasesIndex, 'the preview sits in the sticky head above the panels')
 assert.ok(phrasesIndex < addIndex, 'the phrase section title stays above its add button')
 assert.ok(addIndex < settingsIndex, 'the phrase panel precedes the settings card')
