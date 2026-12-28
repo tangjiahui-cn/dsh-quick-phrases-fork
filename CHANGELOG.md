@@ -1,6 +1,6 @@
 # 变更记录
 
-## 未发布
+## 0.18.1
 
 - **独立 fork 发布**：包名、配置命名空间、作者信息与仓库链接统一改为本 fork 的 `dsh-quick-phrases-fork` / `tangjiahui-cn`，安装说明与市场索引同步更新。
 - **兼容 DSH 0.4.0-rc.1**：`engines.dsh` 扩展为 `^0.2.2-rc.3 || ^0.3.0-rc.1 || ^0.4.0-rc.1`，保留原 0.2.2-rc.3–0.2.x 与 0.3.0-rc.1–0.3.x 支持，并新增 0.4.0-rc.1–0.4.x。对照已安装 DSH 0.4.0-rc.1 的升级指南（v0.3.0-rc.4 至 v0.4.0-alpha.3），插件使用的 `conversation.composer.dock`、`conversation.input.dock`、`conversation.input.right`、`settings.section`、`settings.section.icon`、`window.__ModuleLoader__`、`webServer.register` 与 schemastery 接口均无破坏性变化；客户端 `WorkspaceView.path` 与 `SessionSnapshot.cwd` 仍保留。README、七语卡片描述与市场索引的最新版本元数据同步新范围。
