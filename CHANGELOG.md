@@ -1,5 +1,9 @@
 # 变更记录
 
+## 0.18.2
+
+- **验证自动发布链路**：通过 GitHub Actions Trusted Publishing 发布 `0.18.2`，功能与 `0.18.1` 一致，仅更新版本号与发布元数据。
+
 ## 0.18.1
 
 - **独立 fork 发布**：包名、配置命名空间、作者信息与仓库链接统一改为本 fork 的 `dsh-quick-phrases-fork` / `tangjiahui-cn`，安装说明与市场索引同步更新。
