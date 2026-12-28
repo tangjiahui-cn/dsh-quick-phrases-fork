@@ -1,8 +1,8 @@
-# dsh-quick-phrases bundle patch: inserts one client plugin row.
+# dsh-quick-phrases-fork bundle patch: inserts one client plugin row.
 # Install the containing directory with plugin_manager install_bundle.
 - insert:
     - id: quick-phrases
-      name: 'dsh-quick-phrases'
+      name: 'dsh-quick-phrases-fork'
       config:
         placement: composer-dock
         click: send

@@ -172,7 +172,7 @@ dsh.quick-phrases.collapseentry.v1 收起按钮（show / hide）
 
 「短语行显示」四个分段选项这样落地：**彻底隐藏**只写 `hidden='1'`，保留现有 `rowstyle` 与 `collapsed`（恢复显示由 `hidden` 优先决定）；**收成胶囊**写 `hidden='0'`、`collapsed='1'`、`rowstyle='row'`；**按钮组**写 `rowstyle='group'` 并清掉 `hidden` 与 `collapsed`；**显示整排**把 `hidden`、`collapsed` 写回默认并写 `rowstyle='row'`。
 
-**Host Config 作为初始值**：Host 侧把插件管理器里的配置通过 `/plugins/dsh-quick-phrases/config` 暴露为 JSON。客户端每次激活时读取一次，只对**从未写过本地键**的设置生效（内存生效、不写 `localStorage`），因此之后在插件管理器里改配置，重启后仍会生效；一旦在设置页手动选过某项，本地值优先。每项的改动圆点、单项「重置」与「恢复全部设置」都以生效默认值为基准：存在 Host Config 时用 Host Config 的合法值，否则用内置默认（Host Config 晚到或更新时会重新计算）。单项「重置」删除该项的本地键并回到生效默认值；「恢复全部设置」删除十一项的本地键，让 Host Config / 内置默认重新接管。
+**Host Config 作为初始值**：Host 侧把插件管理器里的配置通过 `/plugins/dsh-quick-phrases-fork/config` 暴露为 JSON。客户端每次激活时读取一次，只对**从未写过本地键**的设置生效（内存生效、不写 `localStorage`），因此之后在插件管理器里改配置，重启后仍会生效；一旦在设置页手动选过某项，本地值优先。每项的改动圆点、单项「重置」与「恢复全部设置」都以生效默认值为基准：存在 Host Config 时用 Host Config 的合法值，否则用内置默认（Host Config 晚到或更新时会重新计算）。单项「重置」删除该项的本地键并回到生效默认值；「恢复全部设置」删除十一项的本地键，让 Host Config / 内置默认重新接管。
 
 ## 在输入框旁直接打开
 

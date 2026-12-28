@@ -32,8 +32,8 @@ DSH 插件以 **bundle** 形式交付：一个 npm 包加一行 Cordis patch。�
 
 | 文件 | 作用 |
 | --- | --- |
-| `index.js` | Host 侧入口：`Config` schema + `/plugins/dsh-quick-phrases/config` 只读配置路由 |
-| `cordis.patch.yml` | 把 `dsh-quick-phrases` 插入 bundle 列表 |
+| `index.js` | Host 侧入口：`Config` schema + `/plugins/dsh-quick-phrases-fork/config` 只读配置路由 |
+| `cordis.patch.yml` | 把 `dsh-quick-phrases-fork` 插入 bundle 列表 |
 | `client.js` | 客户端插件：`window.__ModuleLoader__.load({ id, factory })` |
 | `locale/{zh,en,es,fr,de,ru,pt}.json` | 插件管理器详情页的标题 / 描述 / 详情文档路径 |
 | `icon.svg` | 插件列表图标 |
@@ -154,7 +154,7 @@ plan     = fitRowToWidth(available, {...}) // 只在未折叠时按可用宽度�
 
 ### Host Config 桥接
 
-`index.js` 的 `Config` 仍是插件管理器元数据，但 Host 半现在通过 `ctx.inject(['webServer'], …)` 注册精确路由 `/plugins/dsh-quick-phrases/config`，返回当前 row config 的 JSON（`cache-control: no-store`）。客户端插件激活时 `fetch` 一次，`applyHostDefaults()` 只对**从未写过本地键**的设置调用 `store.seed()`（内存生效、不落盘），因此：
+`index.js` 的 `Config` 仍是插件管理器元数据，但 Host 半现在通过 `ctx.inject(['webServer'], …)` 注册精确路由 `/plugins/dsh-quick-phrases-fork/config`，返回当前 row config 的 JSON（`cache-control: no-store`）。客户端插件激活时 `fetch` 一次，`applyHostDefaults()` 只对**从未写过本地键**的设置调用 `store.seed()`（内存生效、不落盘），因此：
 
 - 首次使用、或用户从未动过的项 → Host 值生效；
 - 在设置页手动选过的项 → 本地值优先；

@@ -1,5 +1,5 @@
 /**
- * Host half of dsh-quick-phrases.
+ * Host half of dsh-quick-phrases-fork.
  *
  * The feature is entirely client-side (phrase chips under the composer plus a
  * Settings section that edits them), so the Host row only has to exist for the
@@ -7,7 +7,7 @@
  *
  * NOTE: `Config` is shown by the plugin manager. Its values seed the client
  * only for settings the user has never changed: the Host serves the row config
- * at /plugins/dsh-quick-phrases/config, and the client applies it when the
+ * at /plugins/dsh-quick-phrases-fork/config, and the client applies it when the
  * matching localStorage key is absent. The in-app "Settings -> Quick phrases"
  * section always wins afterwards; “restore all settings” drops those keys so
  * the Host values apply again. See client.js for the UI.
@@ -143,7 +143,7 @@ async function loadSchemastery() {
     failures.push(`${anchor}: resolved without a usable object() builder`)
   }
   throw new Error(
-    `dsh-quick-phrases could not load @deepseek-ai/schemastery. Tried: ${failures.join('; ')}`,
+    `dsh-quick-phrases-fork could not load @deepseek-ai/schemastery. Tried: ${failures.join('; ')}`,
   )
 }
 
@@ -210,7 +210,7 @@ export const Config = z.object({
 })
 
 /** Exact web route the client reads once per activation. */
-export const CONFIG_PATH = '/plugins/dsh-quick-phrases/config'
+export const CONFIG_PATH = '/plugins/dsh-quick-phrases-fork/config'
 
 /**
  * Host-side bridge only: the feature lives in the client. The row config is

@@ -1,4 +1,4 @@
-// Static preview for dsh-quick-phrases — renders the real manager component and
+// Static preview for dsh-quick-phrases-fork — renders the real manager component and
 // the real chip row to HTML, styles them with the host's own design tokens, and
 // writes dark + light pages to /tmp so a headless browser can screenshot them.
 //

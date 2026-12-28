@@ -26,8 +26,8 @@
 
 请任选一种私密方式：
 
-1. GitHub Security Advisories（首选）：<https://github.com/pengtang1024/dsh-quick-phrases/security/advisories/new>
-2. 邮件：<pengtang1024@qq.com>，主题建议加 `[SECURITY]` 前缀。
+1. GitHub Security Advisories（首选）：<https://github.com/tangjiahui-cn/dsh-quick-phrases-fork/security/advisories/new>
+2. 邮件：<tangjiahui-cn@qq.com>，主题建议加 `[SECURITY]` 前缀。
 
 报告里尽量写清：
 

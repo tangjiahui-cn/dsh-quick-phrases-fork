@@ -26,8 +26,8 @@ Only the three most recent minor lines (`0.7.x`, `0.6.x`, `0.5.x`) are maintaine
 
 Use either of these private routes:
 
-1. GitHub Security Advisories (preferred): <https://github.com/pengtang1024/dsh-quick-phrases/security/advisories/new>
-2. Email: <pengtang1024@qq.com>, preferably with `[SECURITY]` in the subject line.
+1. GitHub Security Advisories (preferred): <https://github.com/tangjiahui-cn/dsh-quick-phrases-fork/security/advisories/new>
+2. Email: <tangjiahui-cn@qq.com>, preferably with `[SECURITY]` in the subject line.
 
 Please include as much of the following as you can in your report:
 

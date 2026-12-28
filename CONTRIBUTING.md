@@ -1,6 +1,6 @@
 # 贡献指南
 
-dsh-quick-phrases 是 DeepSeek Harness（DSH）的一个客户端插件：一个纯前端 `client.js` 加一个空的 Host 行，没有构建步骤，也没有 npm 运行时依赖。
+dsh-quick-phrases-fork 是 DeepSeek Harness（DSH）的一个客户端插件：一个纯前端 `client.js` 加一个空的 Host 行，没有构建步骤，也没有 npm 运行时依赖。
 
 欢迎 issue、讨论和 PR。
 
@@ -32,8 +32,8 @@ dsh-quick-phrases 是 DeepSeek Harness（DSH）的一个客户端插件：一个
 ## 本地开发
 
 ```bash
-git clone git@github.com:pengtang1024/dsh-quick-phrases.git
-cd dsh-quick-phrases
+git clone git@github.com:tangjiahui-cn/dsh-quick-phrases-fork.git
+cd dsh-quick-phrases-fork
 ```
 
 把仓库目录装进 DSH，二选一：
@@ -42,7 +42,7 @@ cd dsh-quick-phrases
 - **命令行**：在 DSH 里执行（或让 DSH 里的 agent 执行）
 
   ```text
-  plugin_manager install_bundle target=/abs/path/to/dsh-quick-phrases
+  plugin_manager install_bundle target=/abs/path/to/dsh-quick-phrases-fork
   ```
 
 改完 `client.js` 后让渲染进程重新加载：
@@ -184,7 +184,7 @@ main ──> hotfix/vX.Y.Z ──PR──> main          （打 SSH 签名 tag�
 3. **发布到 npm**：`npm publish`（`publishConfig` 已固定 `registry.npmjs.org` 与 public，不需要额外参数）。发布后等 registry 处理完再核对：
 
    ```bash
-   npm view dsh-quick-phrases version dist-tags
+   npm view dsh-quick-phrases-fork version dist-tags
    ```
 
    注意刚发布的一两分钟内 `npm view` 可能返回 `0.0.0-stage` 占位版本，属正常过程，等 registry 换成真实版本再看。
@@ -197,19 +197,19 @@ main ──> hotfix/vX.Y.Z ──PR──> main          （打 SSH 签名 tag�
    ELECTRON_RUN_AS_NODE=1 "<DSH 安装目录>/dsh-desktop-next" --input-type=module -e "
    import fs from 'node:fs'
    const m = await import('file:///<DSH 安装目录>/resources/app.asar/node_modules/@deepseek-ai/dsh-plugin-market-index/lib/index.js')
-   const idx = m.parseMarketIndex(JSON.parse(fs.readFileSync('index.json','utf8')), 'https://raw.githubusercontent.com/pengtang1024/dsh-quick-phrases/main/index.json')
+   const idx = m.parseMarketIndex(JSON.parse(fs.readFileSync('index.json','utf8')), 'https://raw.githubusercontent.com/tangjiahui-cn/dsh-quick-phrases-fork/main/index.json')
    console.log('VALID', idx.format, idx.plugins[0].name, m.marketInstallTarget(idx.plugins[0].name, idx.plugins[0].versions[0]))
    "
    ```
 
-   期望输出 `VALID 1 dsh-quick-phrases { spec: 'dsh-quick-phrases@<版本>' }`；校验器报错会带出错的 JSON 路径。
+   期望输出 `VALID 1 dsh-quick-phrases-fork { spec: 'dsh-quick-phrases-fork@<版本>' }`；校验器报错会带出错的 JSON 路径。
 
 6. **走 Git Flow 合流、打签名 tag、发 Release**：把发布改动提交到 `release/vX.Y.Z`（`git add` 精确到文件 → `git commit`，`chore(release): X.Y.Z` 或对应 type），验收过后分别提 PR 合入 `main` 和 `develop`（双向合流），在 `main` 上用 `git tag -s vX.Y.Z -m "发布说明"` 打 SSH 签名 tag，再推 `main` 与 tag → `gh release create`。紧急修复走 `hotfix/*`，从 `main` 开、同样双向合流。
 
 7. **复核分发**：
 
    ```bash
-   curl -fsS https://raw.githubusercontent.com/pengtang1024/dsh-quick-phrases/main/index.json | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>console.log(JSON.parse(s).plugins[0].versions[0].version))"
+   curl -fsS https://raw.githubusercontent.com/tangjiahui-cn/dsh-quick-phrases-fork/main/index.json | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>console.log(JSON.parse(s).plugins[0].versions[0].version))"
    ```
 
    索引源必须用 raw.githubusercontent.com 的 `main` 地址，**不要用 jsDelivr 的 `@main` / 固定 tag**：实测 jsDelivr 对分支索引会长期缓存旧快照、对 GitHub tag 的同步也可能缺失（`data.jsdelivr.com` 的 `tags` 为空），purge 无效；raw 源缓存只有 5 分钟（`cache-control: max-age=300`），推送后最多等 5 分钟即可。Discover 的 Index sources 是用户添加一次长期订阅的 URL，因此源地址必须固定、且后续版本都要推到同一条 `main` 分支；不要改用固定 commit URL，那会把订阅者永久钉死在旧版本。复核时确认输出为刚发布的版本号，之后在 DSH 里 **Plugins → Discover** 搜到新版本即为发布完成。

@@ -14,7 +14,7 @@
   - [4. 永久封禁](#4-永久封禁)
 - [Attribution](#attribution)
 
-> 适用范围：本公约适用于 dsh-quick-phrases 项目的所有社区空间——GitHub Issues、Pull Requests、Discussions，以及围绕本项目的其他交流场合（代码评审、提交信息、私下沟通等）。本公约采用 Contributor Covenant 2.1 版。
+> 适用范围：本公约适用于 dsh-quick-phrases-fork 项目的所有社区空间——GitHub Issues、Pull Requests、Discussions，以及围绕本项目的其他交流场合（代码评审、提交信息、私下沟通等）。本公约采用 Contributor Covenant 2.1 版。
 
 ## 我们的承诺
 
@@ -54,7 +54,7 @@
 
 ## 监督
 
-辱骂、骚扰或其他不可接受的行为可通过 <pengtang1024@qq.com> 向负责监督的社区领袖报告。所有投诉都将得到及时和公平的审查和调查。
+辱骂、骚扰或其他不可接受的行为可通过 <tangjiahui-cn@qq.com> 向负责监督的社区领袖报告。所有投诉都将得到及时和公平的审查和调查。
 
 > 所有社区领袖都有义务尊重任何事件报告者的隐私和安全。
 

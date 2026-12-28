@@ -124,7 +124,7 @@
 - **新增五项显示设置**：按钮密度（标准 / 紧凑 / 宽松），统一调整高度、内边距与最大宽度，工具行自动降一档；按钮内容（仅文字 / 图标优先 / 图标+文字），图标优先在无图标时回退名称；最多显示（全部 / 3 / 5 / 8 / 12），超出部分保留在列表但不渲染；超出时（舍弃末尾 / 换行 / 横向滚动），默认仍按真实宽度从末尾舍弃；收起按钮（显示 / 隐藏），关闭后自动收起仍生效。设置项由 6 项增至 11 项，新增存储键 `density.v1`、`content.v1`、`maxcount.v1`、`overflow.v1`、`collapseentry.v1`。
 - **冲突与分层规则**：`短语行显示` 为「收成胶囊」或「彻底隐藏」时，密度、内容、最多显示、超出时、收起按钮五项禁用并降透明度；「彻底隐藏」再禁用自动收起与管理入口。`隐藏 > 胶囊 > 自动收起` 的优先级不变；`换行` / `横向滚动` 跳过宽度拟合，`舍弃末尾` 保留「收起 → 管理 → 末尾短语」的舍弃顺序。
 - **维护动作拆分**：原来的单一「恢复默认」拆为三个两步确认动作——恢复默认短语（内置两条）、清空短语（全部移除，空列表置灰）、恢复全部设置（恢复 11 项设置，不动短语）。
-- **Host Config 作为初始值**：Host 半通过 `GET /plugins/dsh-quick-phrases/config` 暴露插件管理器中的配置；客户端每次激活读取一次，只对从未写过本地键的设置生效（内存 seed、不落盘）。优先级为「本地设置 > Host Config > 内置默认」，插件管理器里后续修改在未被本地覆盖时仍生效；「恢复全部设置」删除本地键后重新交回 Host Config / 内置默认。
+- **Host Config 作为初始值**：Host 半通过 `GET /plugins/dsh-quick-phrases-fork/config` 暴露插件管理器中的配置；客户端每次激活读取一次，只对从未写过本地键的设置生效（内存 seed、不落盘）。优先级为「本地设置 > Host Config > 内置默认」，插件管理器里后续修改在未被本地覆盖时仍生效；「恢复全部设置」删除本地键后重新交回 Host Config / 内置默认。
 - **文档与测试同步**：README、`docs/DETAIL.md`、`docs/ARCHITECTURE.md`、七语 `locale/*.json` 卡片描述与 `package.json` 描述同步到 11 项设置；`test/smoke.mjs` 覆盖密度持久化与容器类、三种内容、条数截断、换行/滚动、收起开关、恢复/清空短语与 Host seed，`test/preview.mjs` 同步新的字段类名。
 
 ## 0.11.0
@@ -238,7 +238,7 @@
 
 按 DSH 插件发布方式分发：
 
-- **发布到 npm**：包名 `dsh-quick-phrases`（原 `@local/dsh-quick-phrases`），`publishConfig` 固定 npmjs 与 public，可直接 `dsh plugin --profile <name> add dsh-quick-phrases` 安装。
+- **发布到 npm**：包名 `dsh-quick-phrases-fork`（原 `@local/dsh-quick-phrases-fork`），`publishConfig` 固定 npmjs 与 public，可直接 `dsh plugin --profile <name> add dsh-quick-phrases-fork` 安装。
 - **新增市场索引** `index.json`（format 1）：声明名称、中英简介、分类、关键词与 npm 版本，已通过 `@deepseek-ai/dsh-plugin-market-index` 的 `parseMarketIndex` 校验；加到 Discover 的 Index sources 即可搜索安装。
 - **`engines.dsh`** 声明 `^0.2.2-rc.3`，市场与 `plugin_manager` 据此判断兼容性。
 - README 增加 npm / 市场 / 本地目录三种安装方式；CONTRIBUTING 补完整发布流程（发布、索引、校验、tag 与复核）。

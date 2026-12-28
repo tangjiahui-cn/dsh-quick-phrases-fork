@@ -1,4 +1,4 @@
-// Smoke test for dsh-quick-phrases/client.js — runs the real file in a sandbox
+// Smoke test for dsh-quick-phrases-fork/client.js — runs the real file in a sandbox
 // with a minimal React + module-loader stand-in, drives the components' own
 // event handlers, and asserts on the state that would be persisted.
 import fs from 'node:fs'
@@ -314,7 +314,7 @@ vm.runInContext(SOURCE, sandbox, { filename: 'client.js' })
 
 assert.equal(loaded.length, 1, 'exactly one module factory is registered')
 const spec = loaded[0]
-assert.equal(spec.id, 'dsh-quick-phrases', 'factory id equals the package name')
+assert.equal(spec.id, 'dsh-quick-phrases-fork', 'factory id equals the package name')
 
 const plugin = spec.factory(sandbox.require)
 assert.deepEqual([...plugin.inject], ['slots', 'locale'], 'plugin injects slots + locale')
@@ -360,7 +360,7 @@ function makeCtx(entriesFn) {
 
 plugin.apply(makeCtx())
 
-assert.equal(dictsSeen[0].ns, 'dsh-quick-phrases')
+assert.equal(dictsSeen[0].ns, 'dsh-quick-phrases-fork')
 assert.equal(dictsSeen[0].zh['section.title'], '快捷短语', 'zh dictionary registered')
 assert.equal(typeof dictsSeen[0].en['section.title'], 'string', 'en dictionary registered')
 const LANGUAGES = ['zh', 'en', 'es', 'fr', 'de', 'ru', 'pt']
@@ -433,7 +433,7 @@ const iconReg = registrations.find((r) => r.options.name === 'settings.section.i
 assert.ok(dockReg && topReg && toolReg && sectionReg && iconReg, 'all five slots registered')
 assert.equal(dockReg.options.id, 'quick-phrases-dock')
 assert.equal(dockReg.options.order, 5)
-assert.equal(dockReg.options.locale, 'dsh-quick-phrases')
+assert.equal(dockReg.options.locale, 'dsh-quick-phrases-fork')
 assert.equal(toolReg.options.order, -5, 'the tool-row row sits before the submit action')
 assert.equal(sectionReg.options.order, 26)
 assert.equal(sectionReg.options.label(), '快捷短语')
@@ -2052,7 +2052,7 @@ const hostSeed = await freshSeed({
     rowMode: 'group',
   },
 })
-assert.equal(hostSeed.requested, '/plugins/dsh-quick-phrases/config', 'the client reads the Host Config route')
+assert.equal(hostSeed.requested, '/plugins/dsh-quick-phrases-fork/config', 'the client reads the Host Config route')
 const hostDock = walk(hostSeed.tree).find((n) => String(n.props?.className ?? '').includes('dqp-dock'))
 const hostDockClasses = String(hostDock.props?.className ?? '').split(/\s+/)
 assert.ok(hostDockClasses.includes('dqp-density-compact'), 'Host density seeds the dock')
@@ -5002,7 +5002,7 @@ setPhrases(originalList)
     collapse: 'hide',
   }
   const hostBase = await makeFreshInstance({ hostConfig })
-  assert.equal(hostBase.requested(), '/plugins/dsh-quick-phrases/config', 'the fresh instance reads Host Config')
+  assert.equal(hostBase.requested(), '/plugins/dsh-quick-phrases-fork/config', 'the fresh instance reads Host Config')
   const HOST_NAME = 'refactor-host'
   let hostTree = settingsTreeOf(hostBase, HOST_NAME)
   assert.equal(selectById(hostTree, 'dqp-placement').props.value, 'input-dock', 'Host placement applies when unset')

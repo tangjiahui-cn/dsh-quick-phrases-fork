@@ -22,7 +22,7 @@
   },
   "plugins": [
     {
-      "name": "dsh-quick-phrases",
+      "name": "dsh-quick-phrases-fork",
       "title": {
         "en": "Quick Phrases",
         "zh": "快捷短语"
@@ -31,11 +31,11 @@
         "en": "One-click prompt shortcuts with a manager: global and project scopes, separate display name and sent text, drag to reorder, three docking positions, click-to-send or fill-only; the manager splits into Phrases and Display & behavior tabs, with a sticky live preview (Simulate typing), on-demand explanations, 5 + 2 + 4 setting groups, per-setting reset and eleven display settings including icons, capacity and overflow.",
         "zh": "点按即用的提示短语，带管理页：全局 / 项目两级、显示名称与发送内容分离、拖动排序、三种显示位置，可切换「直接发送」或「只填入」；管理页分「短语 / 显示与交互」两标签，设置标签含吸顶实时行预览（模拟输入中）、按需说明、5 + 2 + 4 分组、单项重置与十一项显示设置（图标、容量、溢出等）。"
       },
-      "icon": "https://raw.githubusercontent.com/pengtang1024/dsh-quick-phrases/main/icon.svg",
-      "author": "pengtang1024",
-      "homepage": "https://github.com/pengtang1024/dsh-quick-phrases",
+      "icon": "https://raw.githubusercontent.com/tangjiahui-cn/dsh-quick-phrases-fork/main/icon.svg",
+      "author": "tangjiahui-cn",
+      "homepage": "https://github.com/tangjiahui-cn/dsh-quick-phrases-fork",
       "repository": {
-        "url": "https://github.com/pengtang1024/dsh-quick-phrases"
+        "url": "https://github.com/tangjiahui-cn/dsh-quick-phrases-fork"
       },
       "metadata": {
         "category": "ui",

@@ -1,5 +1,5 @@
 /**
- * dsh-quick-phrases — client half.
+ * dsh-quick-phrases-fork — client half.
  *
  * Two surfaces, one phrase list:
  * - A row of chips next to the composer (under it by default; the manager can
@@ -16,14 +16,14 @@
  * dependency-free: it is served verbatim to the Web page, there is no build step.
  */
 window.__ModuleLoader__.load({
-  id: 'dsh-quick-phrases',
+  id: 'dsh-quick-phrases-fork',
   factory(require) {
     'use strict'
 
     var React = require('react')
     var h = React.createElement
 
-    var NS = 'dsh-quick-phrases'
+    var NS = 'dsh-quick-phrases-fork'
     var STORAGE_KEY = 'dsh.quick-phrases.v1'
     var PROJECTS_KEY = 'dsh.quick-phrases.projects.v1'
     var PROJECT_MODES_KEY = 'dsh.quick-phrases.project-modes.v1'
@@ -2856,13 +2856,13 @@ window.__ModuleLoader__.load({
 
     /* ------------------------------------------------------------------ *
      * Host Config bridge. The Host half (index.js) serves its current row
-     * config at /plugins/dsh-quick-phrases/config; this module only uses it
+     * config at /plugins/dsh-quick-phrases-fork/config; this module only uses it
      * to seed keys the user has never written. Local Settings always win, and
      * “restore all settings” drops the local keys so the Host values apply
      * again.
      * ------------------------------------------------------------------ */
 
-    var HOST_CONFIG_PATH = '/plugins/dsh-quick-phrases/config'
+    var HOST_CONFIG_PATH = '/plugins/dsh-quick-phrases-fork/config'
     var hostDefaults = null
     var hostDefaultsWatchers = new Set()
 
@@ -5948,7 +5948,7 @@ window.__ModuleLoader__.load({
           h('p', { className: 'dqp-star' }, t('manager.starHint'),
             h('a', {
               className: 'dqp-star-link',
-              href: 'https://github.com/pengtang1024/dsh-quick-phrases',
+              href: 'https://github.com/tangjiahui-cn/dsh-quick-phrases-fork',
               target: '_blank',
               rel: 'noopener noreferrer',
             },

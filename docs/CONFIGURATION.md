@@ -142,7 +142,7 @@
 
 ## Host Config 作为初始值
 
-Host 侧把插件管理器里的配置通过 `/plugins/dsh-quick-phrases/config` 暴露为 JSON。客户端每次激活时读取一次，只对**从未写过本地键**的设置生效（内存生效、不写 `localStorage`），因此之后在插件管理器里改配置，重启后仍会生效；一旦在设置页手动选过某项，本地值优先。每项的改动圆点与「重置」按钮、以及有改动时出现的「恢复全部设置」，都以生效默认值为基准：存在 Host Config 时用 Host Config 的合法值，否则用内置默认；Host Config 晚到或更新时会重新计算。单项「重置」清掉该项的本地键（「短语行显示」同时清掉 `hidden` / `collapsed` / `rowstyle`）并回到生效默认值；「恢复全部设置」删除十一项的本地键，让 Host Config / 内置默认重新接管，不触碰任何级别的短语。
+Host 侧把插件管理器里的配置通过 `/plugins/dsh-quick-phrases-fork/config` 暴露为 JSON。客户端每次激活时读取一次，只对**从未写过本地键**的设置生效（内存生效、不写 `localStorage`），因此之后在插件管理器里改配置，重启后仍会生效；一旦在设置页手动选过某项，本地值优先。每项的改动圆点与「重置」按钮、以及有改动时出现的「恢复全部设置」，都以生效默认值为基准：存在 Host Config 时用 Host Config 的合法值，否则用内置默认；Host Config 晚到或更新时会重新计算。单项「重置」清掉该项的本地键（「短语行显示」同时清掉 `hidden` / `collapsed` / `rowstyle`）并回到生效默认值；「恢复全部设置」删除十一项的本地键，让 Host Config / 内置默认重新接管，不触碰任何级别的短语。
 
 项目生效方式（`dsh.quick-phrases.project-modes.v1`）与短语列表一样只存在本机 `localStorage`，不由 Host Config 提供初始值。
 

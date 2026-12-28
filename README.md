@@ -1,9 +1,9 @@
-# dsh-quick-phrases
+# dsh-quick-phrases-fork
 
-[![CI](https://github.com/pengtang1024/dsh-quick-phrases/actions/workflows/ci.yml/badge.svg)](https://github.com/pengtang1024/dsh-quick-phrases/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/pengtang1024/dsh-quick-phrases)](https://github.com/pengtang1024/dsh-quick-phrases/releases)
-[![npm](https://img.shields.io/npm/v/dsh-quick-phrases?logo=npm)](https://www.npmjs.com/package/dsh-quick-phrases)
-[![License: MIT](https://img.shields.io/github/license/pengtang1024/dsh-quick-phrases)](LICENSE)
+[![CI](https://github.com/tangjiahui-cn/dsh-quick-phrases-fork/actions/workflows/ci.yml/badge.svg)](https://github.com/tangjiahui-cn/dsh-quick-phrases-fork/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/tangjiahui-cn/dsh-quick-phrases-fork)](https://github.com/tangjiahui-cn/dsh-quick-phrases-fork/releases)
+[![npm](https://img.shields.io/npm/v/dsh-quick-phrases-fork?logo=npm)](https://www.npmjs.com/package/dsh-quick-phrases-fork)
+[![License: MIT](https://img.shields.io/github/license/tangjiahui-cn/dsh-quick-phrases-fork)](LICENSE)
 
 > Composer decoration for DeepSeek Harness — a row of one-click phrase chips whose captions and sent text are edited separately.
 
@@ -48,24 +48,24 @@
 **方式 A（npm，推荐）**
 
 ```bash
-dsh plugin --profile <你的 profile> add dsh-quick-phrases
+dsh plugin --profile <你的 profile> add dsh-quick-phrases-fork
 ```
 
-装完重启 DSH（或在会话页按 `Ctrl+R`）。升级时把 `add` 换成 `update dsh-quick-phrases`。包已发布到 [npm](https://www.npmjs.com/package/dsh-quick-phrases)。
+装完重启 DSH（或在会话页按 `Ctrl+R`）。升级时把 `add` 换成 `update dsh-quick-phrases-fork`。包已发布到 [npm](https://www.npmjs.com/package/dsh-quick-phrases-fork)。
 
 **方式 B（插件市场）**
 
 在 DSH 里打开 **Plugins → Discover → Index sources**，添加索引地址：
 
 ```text
-https://raw.githubusercontent.com/pengtang1024/dsh-quick-phrases/main/index.json
+https://raw.githubusercontent.com/tangjiahui-cn/dsh-quick-phrases-fork/main/index.json
 ```
 
 之后在 Discover 里搜索「快捷短语」即可看到本插件与版本，点安装走的就是 `plugin_manager`。
 
 **方式 C（本地目录）**
 
-Plugins → Add plugin → 选择本仓库目录；或让 DSH 里的 agent 执行 `plugin_manager install_bundle target=/path/to/dsh-quick-phrases`。本地目录安装是 `link:` 方式，改完 `client.js` 只需重载页面、不必重装。
+Plugins → Add plugin → 选择本仓库目录；或让 DSH 里的 agent 执行 `plugin_manager install_bundle target=/path/to/dsh-quick-phrases-fork`。本地目录安装是 `link:` 方式，改完 `client.js` 只需重载页面、不必重装。
 
 > 三种方式装的是同一个 bundle，不要同时装两份：用 npm 或市场装过之后，先把本地 `link:` 那份卸掉再换。
 
@@ -96,7 +96,7 @@ Plugins → Add plugin → 选择本仓库目录；或让 DSH 里的 agent 执�
 
 短语与设置全部存在本机浏览器 `localStorage`（按 DSH Web 端站点隔离），换机器或清空站点数据会丢失。16 个存储键及其取值见 [配置参考 · 存储键](docs/CONFIGURATION.md#存储键)：全局短语沿用 `dsh.quick-phrases.v1`，项目短语按当前项目路径另存 `dsh.quick-phrases.projects.v1`（只保留非空项目数组），项目生效方式另存 `dsh.quick-phrases.project-modes.v1`（只保存非默认的「项目优先」）。
 
-客户端没有网络请求、没有 `eval`、不读写文件；Host 侧只注册一个只读配置路由（`/plugins/dsh-quick-phrases/config`），客户端启动时读一次作为初始值。短语是纯文本，不解析变量、不执行命令。
+客户端没有网络请求、没有 `eval`、不读写文件；Host 侧只注册一个只读配置路由（`/plugins/dsh-quick-phrases-fork/config`），客户端启动时读一次作为初始值。短语是纯文本，不解析变量、不执行命令。
 
 ## 开发
 
@@ -129,6 +129,6 @@ test/preview.mjs      预览与截图
 
 ## 许可证
 
-[MIT](LICENSE) © 2026 pengtang1024
+[MIT](LICENSE) © 2026 tangjiahui-cn
 
-如果这个插件帮你省下了敲字的功夫，欢迎去 [GitHub 仓库](https://github.com/pengtang1024/dsh-quick-phrases) 点个 star ⭐——你的支持就是我继续更新的动力。
+如果这个插件帮你省下了敲字的功夫，欢迎去 [GitHub 仓库](https://github.com/tangjiahui-cn/dsh-quick-phrases-fork) 点个 star ⭐——你的支持就是我继续更新的动力。
