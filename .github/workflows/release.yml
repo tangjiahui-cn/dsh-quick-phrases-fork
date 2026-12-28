@@ -43,8 +43,20 @@ jobs:
         run: |
           if [ -n "$ACTIONS_ID_TOKEN_REQUEST_URL" ]; then echo "OIDC env: present"; else echo "OIDC env: MISSING"; fi
 
+      - name: Check whether this version is already published
+        id: published
+        run: |
+          VERSION="$(node -p "require('./package.json').version")"
+          if npm view "dsh-quick-phrases-fork@${VERSION}" version >/dev/null 2>&1; then
+            echo "published=true" >> "$GITHUB_OUTPUT"
+            echo "dsh-quick-phrases-fork@${VERSION} is already on npm; skipping publish."
+          else
+            echo "published=false" >> "$GITHUB_OUTPUT"
+          fi
+
       # No NODE_AUTH_TOKEN: npm exchanges the GitHub OIDC token for a short-lived
       # registry credential. The trusted publisher must be configured on
       # npmjs.com first (package settings → Trusted Publisher → GitHub Actions).
       - name: Publish
+        if: steps.published.outputs.published != 'true'
         run: npm publish --provenance --access public --loglevel=verbose
