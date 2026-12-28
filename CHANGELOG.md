@@ -1,5 +1,9 @@
 # 变更记录
 
+## 0.18.3
+
+- **发布改为 tag 推送触发**：推送与 `package.json` 版本匹配的 SSH 签名 tag `vX.Y.Z` 即触发 `release` 工作流自动发布；GitHub Release 仅用于发布说明。工作流新增 tag 与版本一致性校验。
+
 ## 0.18.2
 
 - **验证自动发布链路**：通过 GitHub Actions Trusted Publishing 发布 `0.18.2`，功能与 `0.18.1` 一致，仅更新版本号与发布元数据。
