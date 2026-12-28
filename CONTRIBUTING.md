@@ -181,15 +181,15 @@ main ──> hotfix/vX.Y.Z ──PR──> main          （打 SSH 签名 tag�
    node -e "for (const f of ['package.json','locale/zh.json','locale/en.json']) JSON.parse(require('fs').readFileSync(f,'utf8'))"
    ```
 
-3. **发布到 npm**：`npm publish`（`publishConfig` 已固定 `registry.npmjs.org` 与 public，不需要额外参数）。发布后等 registry 处理完再核对：
+3. **发布到 npm**：`npm publish`（`publishConfig` 已固定 `registry.npmjs.org` 与 public，不需要额外参数）。npm 发布成功后即可继续更新索引，不等待 registry 可查；以下核验可稍后补做：
 
    ```bash
    npm view dsh-quick-phrases-fork version dist-tags
    ```
 
-   注意刚发布的一两分钟内 `npm view` 可能返回 `0.0.0-stage` 占位版本，属正常过程，等 registry 换成真实版本再看。
+   注意刚发布的一两分钟内 `npm view` 可能返回 `0.0.0-stage` 占位版本，属正常传播过程，不影响发布成功判定和索引更新。
 
-4. **更新 `index.json`**：把新版本追加/更新到 `plugins[0].versions`——`version`、真实的 `publishTimestamp`（registry 的 `time` 字段转 epoch 秒）、`source: { "type": "npm" }`、`engines.dsh`。`icon` 用 raw.githubusercontent.com 的 `main` 地址，不用每次改。
+4. **立即更新 `index.json`**：npm 发布成功后立即把新版本追加到 `plugins[0].versions`——`version`、`publishTimestamp`（使用更新索引时的 UTC epoch 秒数或 Actions `Publish` 步骤完成时间）、`source: { "type": "npm" }`、`engines.dsh`。`icon` 用 raw.githubusercontent.com 的 `main` 地址，不用每次改。
 
 5. **校验索引**（用 DSH 自带的 format-1 校验器，路径按本机安装调整）：
 
