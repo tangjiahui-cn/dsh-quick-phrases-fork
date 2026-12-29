@@ -1203,6 +1203,16 @@ const dockStyleNode = walk(defaultDockTree).find((n) => n.type === 'style')
 assert.ok(dockStyleNode, 'the dock row embeds its stylesheet')
 const dockCssText = String(dockStyleNode.children.join(''))
 assert.ok(!dockCssText.includes('.dqp-dock-fill{'), 'the dock stylesheet no longer defines a fill width override')
+for (const selector of ['.dqp-chip:hover{', '.dqp-chip-icon:hover{']) {
+  const start = dockCssText.indexOf(selector)
+  assert.ok(start >= 0, 'the dock stylesheet still defines ' + selector)
+  const rule = dockCssText.slice(start, dockCssText.indexOf('}', start) + 1)
+  assert.ok(
+    rule.includes('background:var(--dsw-alias-interactive-bg-hover-solid,var(--dsw-alias-bg-layer-2,#f1f3f5))'),
+    selector + ' uses an opaque solid hover background',
+  )
+  assert.ok(!rule.includes('interactive-bg-hover,'), selector + ' does not use the translucent hover background')
+}
 const insetStart = dockCssText.indexOf('.dqp-dock-inset{')
 assert.ok(insetStart >= 0, 'the dock stylesheet still defines .dqp-dock-inset for above-composer rows')
 const insetRule = dockCssText.slice(insetStart, dockCssText.indexOf('}', insetStart) + 1)
